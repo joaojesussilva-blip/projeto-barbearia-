@@ -1,1 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Navalha e Tesoura</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111c2e; --bone:#eef0ee; --paper:#ffffff; --red:#c4302b; --blue:#1f4a8a;
+  --muted:#556073; --line:#d3d8de;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pole:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--ink);font:400 1.0625rem/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* Topo */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:900;font-size:1.6rem;text-transform:uppercase;text-decoration:none}
+.brand span{color:var(--red)}
+.top nav{display:flex;gap:20px;flex-wrap:wrap}
+.top nav a{font-weight:500;font-size:.95rem;text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--red)}
+
+/* Início */
+.hero{display:grid;grid-template-columns:1fr 150px;gap:40px;align-items:center;padding:36px 0 64px}
+.hero h1{font-weight:900;font-size:clamp(3.4rem,11vw,7.6rem)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{max-width:46ch;color:var(--muted);margin:22px 0 28px;font-size:1.15rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:600 1rem var(--body);padding:14px 26px;border-radius:2px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500;margin-top:26px;padding:6px 12px;border:1px solid var(--line);background:var(--paper);border-radius:99px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.badge.open .dot{background:#2a8a4a}
+.badge.closed .dot{background:var(--red)}
+.pole{justify-self:center;width:84px;height:380px;position:relative}
+.pole::before,.pole::after{content:"";position:absolute;left:-10px;right:-10px;height:26px;background:var(--ink);border-radius:6px}
+.pole::before{top:-14px}.pole::after{bottom:-14px}
+.pole i{position:absolute;inset:0;border:3px solid var(--ink);border-radius:10px;background:var(--pole);background-size:80px 80px;animation:spin 3s linear infinite}
+@keyframes spin{to{background-position:0 -80px}}
+@keyframes spinx{to{background-position:80px 0}}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.pole{width:100%;height:56px}.pole i{animation-name:spinx}.pole::before,.pole::after{display:none}}
+
+/* Seções */
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.sec h2{font-weight:900;font-size:clamp(2.4rem,6vw,3.8rem);margin-bottom:8px}
+.sec .lead{color:var(--muted);margin:0 0 32px;max-width:56ch}
+
+/* Serviços */
+.menu{list-style:none;margin:0;padding:0;max-width:760px}
+.menu li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.menu b{font-family:var(--display);font-size:1.5rem;font-weight:800;text-transform:uppercase}
+.menu .lead-dots{border-bottom:2px dotted #9aa3b0;transform:translateY(-5px);min-width:20px}
+.menu .price{font-family:var(--display);font-weight:900;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.menu small{grid-column:1/-1;color:var(--muted);margin-top:-6px}
+
+/* Equipe */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
+.mono{width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:2rem;border:4px solid #fff;outline:3px solid var(--red)}
+.card:nth-child(2) .mono{outline-color:var(--blue)}
+.card h3{font-weight:800;font-size:1.8rem;margin-top:6px}
+.card .role{font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--red)}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+
+/* Horários */
+.hours{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.hours table{border-collapse:collapse;width:100%;max-width:420px;font-variant-numeric:tabular-nums}
+.hours th,.hours td{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.hours td{text-align:right}
+.hours tr.today th,.hours tr.today td{font-weight:600;color:var(--red)}
+.hours tr.off td{color:var(--muted)}
+.where p{margin:0 0 10px}
+.where .tag{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);padding:3px 8px;margin-top:8px}
+@media (max-width:720px){.hours{grid-template-columns:1fr}}
+
+/* Agendamento */
+.book{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+form{display:grid;gap:16px;background:var(--paper);border:1px solid var(--line);padding:26px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label,.lab{display:block;font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+input,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:2px;padding:11px 12px}
+input:focus-visible,select:focus-visible{border-color:var(--blue);outline-offset:0}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.slot{font:500 .95rem var(--body);font-variant-numeric:tabular-nums;padding:10px 0;border:2px solid var(--line);background:#fff;border-radius:2px;cursor:pointer;color:var(--ink)}
+.slot:hover:not(:disabled){border-color:var(--ink)}
+.slot[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.slot:disabled{color:#a4acb8;background:var(--bone);text-decoration:line-through;cursor:not-allowed}
+.msg{margin:0;font-size:.95rem;color:var(--muted)}
+.err{color:var(--red);font-weight:600;min-height:1.4em;margin:0}
+.sum{background:var(--ink);color:#fff;padding:26px;position:sticky;top:16px}
+.sum h3{font-size:1.9rem;font-weight:800;margin-bottom:14px}
+.sum dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
+.sum dt{color:#aab4c4;font-size:.9rem}
+.sum dd{margin:0;font-weight:500;text-align:right}
+.sum .total{margin-top:16px;padding-top:14px;border-top:2px solid #fff3;display:flex;justify-content:space-between;align-items:baseline}
+.sum .total b{font-family:var(--display);font-size:2.2rem;font-weight:900}
+.done{background:var(--paper);border:2px solid var(--ink);padding:24px;margin-top:16px}
+.done[hidden]{display:none}
+.done h3{font-size:1.8rem;font-weight:800;margin-bottom:8px}
+.done pre{white-space:pre-wrap;font:400 .95rem/1.5 var(--body);background:var(--bone);padding:14px;margin:12px 0}
+@media (max-width:780px){.book{grid-template-columns:1fr}.sum{position:static}.row2{grid-template-columns:1fr}}
+
+/* Rodapé */
+.stripe{height:10px;background:var(--pole)}
+footer{background:var(--ink);color:#c9d1de;padding:28px 0 36px;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <a class="brand" href="#inicio">Navalha <span>&amp;</span> Tesoura</a>
+  <nav aria-label="Principal">
+    <a href="#servicos">Serviços</a>
+    <a href="#equipe">Equipe</a>
+    <a href="#horarios">Horários</a>
+    <a href="#agendar">Agendar</a>
+  </nav>
+</header>
+
+<main id="inicio">
+<section class="wrap hero">
+  <div>
+    <h1>Corte certo.<br><em>Sem pressa.</em></h1>
+    <p>Barbearia de bairro com hora marcada, toalha quente e navalha afiada. Você chega, senta e sai do jeito que entrou na foto do documento.</p>
+    <div class="cta">
+      <a class="btn" href="#agendar">Agendar horário</a>
+      <a class="btn ghost" href="#servicos">Ver serviços e preços</a>
+    </div>
+    <div class="badge" id="openBadge" aria-live="polite"><span class="dot"></span><span id="openText">Verificando horário</span></div>
+  </div>
+  <div class="pole" aria-hidden="true"><i></i></div>
+</section>
+
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <h2>Serviços</h2>
+    <p class="lead">Preços de exemplo. O tempo de cada serviço já considera o acabamento e a toalha quente.</p>
+    <ul class="menu" id="menu">
+      <li data-id="classico" data-price="55" data-min="40"><b>Corte clássico</b><span class="lead-dots"></span><span class="price">R$ 55</span><small>Tesoura e máquina, lavagem rápida e finalização · 40 min</small></li>
+      <li data-id="degrade" data-price="65" data-min="50"><b>Degradê na navalha</b><span class="lead-dots"></span><span class="price">R$ 65</span><small>Transição feita à mão, com acabamento na navalha · 50 min</small></li>
+      <li data-id="barba" data-price="45" data-min="30"><b>Barba completa</b><span class="lead-dots"></span><span class="price">R$ 45</span><small>Toalha quente, óleo pré-barba e navalha · 30 min</small></li>
+      <li data-id="combo" data-price="95" data-min="75"><b>Corte + barba</b><span class="lead-dots"></span><span class="price">R$ 95</span><small>O combo mais pedido da casa · 75 min</small></li>
+      <li data-id="pigmento" data-price="60" data-min="40"><b>Pigmentação de barba</b><span class="lead-dots"></span><span class="price">R$ 60</span><small>Preenche falhas e disfarça fios brancos · 40 min</small></li>
+      <li data-id="pezinho" data-price="20" data-min="15"><b>Pezinho e acabamento</b><span class="lead-dots"></span><span class="price">R$ 20</span><small>Para manter o corte entre uma visita e outra · 15 min</small></li>
+      <li data-id="sobrancelha" data-price="20" data-min="15"><b>Sobrancelha na navalha</b><span class="lead-dots"></span><span class="price">R$ 20</span><small>Limpeza e alinhamento · 15 min</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="equipe">
+  <div class="wrap">
+    <h2>Quem corta</h2>
+    <p class="lead">Três barbeiros, cada um com sua especialidade. Se não tiver preferência, a gente encaixa no primeiro horário livre.</p>
+    <div class="team">
+      <article class="card"><div class="mono" aria-hidden="true">R</div><h3>Rafael</h3><div class="role">Cortes clássicos · 14 anos de ofício</div><p>Tesoura primeiro, máquina só onde precisa. Ideal para quem quer o corte social bem feito.</p></article>
+      <article class="card"><div class="mono" aria-hidden="true">D</div><h3>Diego</h3><div class="role">Degradê e desenhos · 9 anos</div><p>Faz transição de pele a baixo corte sem marca de máquina e acerta o pezinho de primeira.</p></article>
+      <article class="card"><div class="mono" aria-hidden="true">T</div><h3>Thaís</h3><div class="role">Barba e navalha · 7 anos</div><p>Especialista em barba cheia, toalha quente e acabamento. Cuida da pele antes e depois.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="horarios">
+  <div class="wrap hours">
+    <div>
+      <h2>Horários</h2>
+      <p class="lead">O dia de hoje fica em destaque.</p>
+      <table>
+        <tbody id="hoursBody">
+          <tr data-d="1" class="off"><th scope="row">Segunda</th><td>Fechado</td></tr>
+          <tr data-d="2"><th scope="row">Terça</th><td>9h às 20h</td></tr>
+          <tr data-d="3"><th scope="row">Quarta</th><td>9h às 20h</td></tr>
+          <tr data-d="4"><th scope="row">Quinta</th><td>9h às 20h</td></tr>
+          <tr data-d="5"><th scope="row">Sexta</th><td>9h às 20h</td></tr>
+          <tr data-d="6"><th scope="row">Sábado</th><td>8h às 18h</td></tr>
+          <tr data-d="0" class="off"><th scope="row">Domingo</th><td>Fechado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="where">
+      <h2 style="font-size:clamp(2rem,5vw,2.8rem)">Onde fica</h2>
+      <p class="lead" style="margin-top:8px">Rua das Palmeiras, 128, Centro<br>Telefone (00) 0000-0000</p>
+      <p>Aceitamos Pix, débito e crédito. Atendimento só com hora marcada, com tolerância de 10 minutos.</p>
+      <span class="tag">Endereço e telefone de exemplo</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="agendar">
+  <div class="wrap">
+    <h2>Agendar horário</h2>
+    <p class="lead">Escolha serviço, barbeiro e horário. Esta página é um modelo: o pedido não é enviado a ninguém, você recebe um resumo para copiar e mandar no WhatsApp da barbearia.</p>
+    <div class="book">
+      <div>
+        <form id="f" novalidate>
+          <div>
+            <label for="sv">Serviço</label>
+            <select id="sv">
+              <option value="classico">Corte clássico · R$ 55</option>
+              <option value="degrade">Degradê na navalha · R$ 65</option>
+              <option value="barba">Barba completa · R$ 45</option>
+              <option value="combo" selected>Corte + barba · R$ 95</option>
+              <option value="pigmento">Pigmentação de barba · R$ 60</option>
+              <option value="pezinho">Pezinho e acabamento · R$ 20</option>
+              <option value="sobrancelha">Sobrancelha na navalha · R$ 20</option>
+            </select>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="bb">Barbeiro</label>
+              <select id="bb">
+                <option value="Sem preferência">Sem preferência</option>
+                <option value="Rafael">Rafael</option>
+                <option value="Diego">Diego</option>
+                <option value="Thaís">Thaís</option>
+              </select>
+            </div>
+            <div>
+              <label for="dt">Data</label>
+              <input id="dt" type="date">
+            </div>
+          </div>
+          <div>
+            <span class="lab" id="slotsLab">Horário</span>
+            <div class="slots" id="slots" role="group" aria-labelledby="slotsLab"></div>
+            <p class="msg" id="slotMsg"></p>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="nm">Nome</label>
+              <input id="nm" type="text" autocomplete="name" placeholder="Como devemos te chamar">
+            </div>
+            <div>
+              <label for="tel">Celular</label>
+              <input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 90000-0000">
+            </div>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn" type="submit" id="go">Gerar resumo do agendamento</button>
+        </form>
+        <div class="done" id="done" hidden>
+          <h3>Resumo pronto</h3>
+          <p class="msg">Copie o texto abaixo e envie para a barbearia para confirmar o horário.</p>
+          <pre id="txt"></pre>
+          <button class="btn ghost" type="button" id="copy">Copiar resumo</button>
+          <span class="msg" id="copied" role="status"></span>
+        </div>
+      </div>
+      <aside class="sum" aria-live="polite">
+        <h3>Seu horário</h3>
+        <dl>
+          <dt>Serviço</dt><dd id="sSv">-</dd>
+          <dt>Barbeiro</dt><dd id="sBb">-</dd>
+          <dt>Quando</dt><dd id="sWhen">Escolha um horário</dd>
+          <dt>Duração</dt><dd id="sMin">-</dd>
+        </dl>
+        <div class="total"><span>Total</span><b id="sTot">R$ 0</b></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="stripe" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <span>Barbearia Navalha e Tesoura · Página de exemplo com dados fictícios</span>
+    <span id="year"></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var DIAS=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  // Horário de funcionamento: [abre, fecha] por dia da semana (0 = domingo). null = fechado
+  var HORAS={0:null,1:null,2:[9,20],3:[9,20],4:[9,20],5:[9,20],6:[8,18]};
+  var $=function(i){return document.getElementById(i)};
+  var pad=function(n){return n<10?"0"+n:""+n};
+  var iso=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+  var fromIso=function(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])};
+  var hh=function(h){return h+"h"};
+  $("year").textContent=new Date().getFullYear();
+
+  // Aberto agora e linha de hoje
+  function openState(){
+    var n=new Date(),d=n.getDay(),h=HORAS[d],m=n.getHours()+n.getMinutes()/60;
+    if(h&&m>=h[0]&&m<h[1])return {open:true,text:"Aberto agora · fecha às "+hh(h[1])};
+    for(var i=0;i<8;i++){
+      var dd=(d+i)%7,x=HORAS[dd];
+      if(!x)continue;
+      if(i===0&&m>=x[1])continue;
+      if(i===0)return {open:false,text:"Fechado · abre hoje às "+hh(x[0])};
+      if(i===1)return {open:false,text:"Fechado · abre amanhã às "+hh(x[0])};
+      return {open:false,text:"Fechado · abre "+DIAS[dd]+" às "+hh(x[0])};
+    }
+  }
+  var st=openState();
+  $("openBadge").classList.add(st.open?"open":"closed");
+  $("openText").textContent=st.text;
+  var tr=document.querySelector('#hoursBody tr[data-d="'+new Date().getDay()+'"]');
+  if(tr)tr.classList.add("today");
+
+  // Serviços lidos da lista de preços
+  var SV={};
+  document.querySelectorAll("#menu li").forEach(function(li){
+    SV[li.dataset.id]={name:li.querySelector("b").textContent,price:+li.dataset.price,min:+li.dataset.min};
+  });
+
+  // Horários do dia
+  var sel=null;
+  function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+  function renderSlots(){
+    var box=$("slots"),msg=$("slotMsg"),v=$("dt").value;
+    box.innerHTML="";sel=null;msg.textContent="";
+    if(!v){msg.textContent="Escolha uma data.";summary();return}
+    var d=fromIso(v),h=HORAS[d.getDay()];
+    if(!h){msg.textContent="Fechado "+(d.getDay()===0?"aos domingos":"às segundas")+". Escolha outra data.";summary();return}
+    var now=new Date(),isToday=iso(now)===v,nowMin=now.getHours()*60+now.getMinutes();
+    var last=(h[1]-1)*60,free=0;
+    for(var t=h[0]*60;t<=last;t+=30){
+      var label=pad(Math.floor(t/60))+":"+pad(t%60);
+      // Horários "ocupados" simulados para o teste
+      var taken=hash(v+$("bb").value+label)%3===0;
+      var past=isToday&&t<=nowMin;
+      var btn=document.createElement("button");
+      btn.type="button";btn.className="slot";btn.textContent=label;btn.setAttribute("aria-pressed","false");
+      if(taken||past)btn.disabled=true;else free++;
+      btn.addEventListener("click",function(e){
+        sel=e.currentTarget.textContent;
+        box.querySelectorAll(".slot").forEach(function(x){x.setAttribute("aria-pressed",x.textContent===sel?"true":"false")});
+        $("err").textContent="";summary();
+      });
+      box.appendChild(btn);
+    }
+    if(!free)msg.textContent="Sem horários livres nesta data. Tente outro dia ou outro barbeiro.";
+    summary();
+  }
+  function fmtDate(v){
+    var d=fromIso(v);
+    return DIAS[d.getDay()].replace(/^./,function(c){return c.toUpperCase()})+", "+pad(d.getDate())+"/"+pad(d.getMonth()+1);
+  }
+  function summary(){
+    var s=SV[$("sv").value];
+    $("sSv").textContent=s.name;$("sBb").textContent=$("bb").value;
+    $("sMin").textContent=s.min+" min";$("sTot").textContent="R$ "+s.price;
+    $("sWhen").textContent=($("dt").value&&sel)?fmtDate($("dt").value)+" às "+sel:"Escolha um horário";
+  }
+
+  // Data inicial: próximo dia aberto
+  var today=new Date(),dtEl=$("dt");
+  dtEl.min=iso(today);
+  var start=new Date(today);
+  for(var i=0;i<7;i++){
+    var h0=HORAS[start.getDay()];
+    var okToday=(i===0&&h0&&(today.getHours()*60+today.getMinutes())<(h0[1]-1)*60);
+    if(h0&&(i>0||okToday))break;
+    start.setDate(start.getDate()+1);
+  }
+  dtEl.value=iso(start);
+
+  dtEl.addEventListener("change",renderSlots);
+  $("bb").addEventListener("change",renderSlots);
+  $("sv").addEventListener("change",summary);
+
+  // Máscara do celular
+  $("tel").addEventListener("input",function(e){
+    var n=e.target.value.replace(/\D/g,"").slice(0,11),o=n;
+    if(n.length>2)o="("+n.slice(0,2)+") "+n.slice(2);
+    if(n.length>7)o="("+n.slice(0,2)+") "+n.slice(2,7)+"-"+n.slice(7);
+    e.target.value=o;
+  });
+
+  // Gerar resumo
+  $("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    var err=$("err"),nm=$("nm").value.trim(),tel=$("tel").value.replace(/\D/g,"");
+    if(!dtEl.value){err.textContent="Escolha uma data.";dtEl.focus();return}
+    if(!sel){err.textContent="Escolha um horário livre.";return}
+    if(nm.length<2){err.textContent="Informe seu nome.";$("nm").focus();return}
+    if(tel.length<10){err.textContent="Informe um celular com DDD.";$("tel").focus();return}
+    err.textContent="";
+    var s=SV[$("sv").value];
+    $("txt").textContent=
+      "Olá! Quero agendar na Navalha e Tesoura:\n"+
+      "Serviço: "+s.name+" (R$ "+s.price+", "+s.min+" min)\n"+
+      "Barbeiro: "+$("bb").value+"\n"+
+      "Quando: "+fmtDate(dtEl.value)+" às "+sel+"\n"+
+      "Nome: "+nm+"\n"+
+      "Celular: "+$("tel").value;
+    $("done").hidden=false;$("copied").textContent="";
+    $("done").scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+
+  // Copiar resumo
+  $("copy").addEventListener("click",function(){
+    var t=$("txt").textContent;
+    try{
+      navigator.clipboard.writeText(t).then(
+        function(){$("copied").textContent=" Copiado."},
+        function(){$("copied").textContent=" Não foi possível copiar. Selecione o texto e copie."}
+      );
+    }catch(x){$("copied").textContent=" Não foi possível copiar. Selecione o texto e copie."}
+  });
+
+  renderSlots();
+})();
+</script>
+</body>
+</html>
